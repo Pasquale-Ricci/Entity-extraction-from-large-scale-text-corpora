@@ -1,0 +1,32 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "semantics"
+version = "0.0.1"
+description = "This project aims at designing and evaluating a pipeline for extracting named entities from text corpora, comparing traditional NER methods with LLM-based approaches."
+authors = [
+  { name = "Pasquale Ricci" },
+]
+
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    
+]
+requires-python = "~=3.15.0"
+
+
+[tool.ruff]
+line-length = 99
+src = ["semantics"]
+include = ["pyproject.toml", "semantics/**/*.py"]
+
+[tool.ruff.lint]
+extend-select = ["I"]  # Add import sorting
+
+[tool.ruff.lint.isort]
+known-first-party = ["semantics"]
+force-sort-within-sections = true
+

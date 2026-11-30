@@ -4,8 +4,7 @@
 
 PROJECT_NAME = Entity extraction from large-scale text corpora
 PYTHON_VERSION = 3.15
-PYTHON_INTERPRETER = python
-
+PYTHON_INTERPRETER = .venv/Scripts/python.exe
 #################################################################################
 # COMMANDS                                                                      #
 #################################################################################

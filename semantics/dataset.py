@@ -23,7 +23,11 @@ def main(
 
 def download_dataset(langs : list[str], output_dir : Path):
     output_dir.mkdir(parents=True, exist_ok=True)
-    dataset = load_dataset('Babelscape/multinerd')
+    dataset = load_dataset(
+        'Babelscape/multinerd',
+        verification_mode="no_checks",
+        download_mode="force_redownload"
+        )
 
     # Splits are downloaded for the selected languages and then converted to .parquet
     for lang in langs:

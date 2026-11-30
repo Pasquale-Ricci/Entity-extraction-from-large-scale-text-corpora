@@ -62,9 +62,11 @@ create_environment:
 
 
 ## Make dataset
+LANGS ?= it en
+
 .PHONY: data
 data: requirements
-	$(PYTHON_INTERPRETER) semantics/dataset.py
+	$(PYTHON_INTERPRETER) semantics/dataset.py $(foreach lang,$(LANGS),--langs $(lang))
 
 
 #################################################################################

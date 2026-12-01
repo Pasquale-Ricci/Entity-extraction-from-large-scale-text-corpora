@@ -24,6 +24,8 @@ dependencies = [
   "typer",
 ]
 
+[project.optional-dependencies]
+matplotlib
 
 [tool.ruff]
 line-length = 99

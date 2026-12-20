@@ -105,8 +105,8 @@ eval-llm:
 hybrid:
 	$(PYTHON_INTERPRETER) -m semantics.modeling.hybrid
 
-## "Play button": scarica i dati, addestra, valuta i 3 approcci
+# Plays all make rule
 all: data train-ner eval-ner eval-llm hybrid
 
 mlflow-ui:
-	mlflow ui --backend-store-uri sqlite:///mlflow.db
+	$(PYTHON_INTERPRETER) -m mlflow ui --backend-store-uri sqlite:///mlflow.db

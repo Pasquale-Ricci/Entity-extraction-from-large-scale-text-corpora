@@ -10,22 +10,26 @@ authors = [
   { name = "Pasquale Ricci" },
 ]
 readme = "README.md"
-requires-python = "~=3.12.0"
+requires-python = ">=3.12.0"
 dependencies = [
+  "accelerate",
   "datasets",
   "loguru",
+  "matplotlib",
   "mkdocs",
+  "mlflow",
   "pandas",
+  "psutil",
   "pyarrow",
   "pytest",
   "python-dotenv",
   "ruff",
+  "sentencepiece",
+  "seqeval",
   "tqdm",
+  "transformers",
   "typer",
 ]
-
-[project.optional-dependencies]
-matplotlib
 
 [tool.ruff]
 line-length = 99
@@ -38,4 +42,3 @@ extend-select = ["I"]  # Add import sorting
 [tool.ruff.lint.isort]
 known-first-party = ["semantics"]
 force-sort-within-sections = true
-

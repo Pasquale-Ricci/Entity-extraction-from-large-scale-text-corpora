@@ -189,3 +189,9 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# MLFlow tracking
+mlflow.db
+mlartifacts/
+mlruns/
+models/

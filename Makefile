@@ -85,3 +85,28 @@ export PRINT_HELP_PYSCRIPT
 
 help:
 	@$(PYTHON_INTERPRETER) -c "${PRINT_HELP_PYSCRIPT}" < $(MAKEFILE_LIST)
+
+LANGS_ARGS = --langs it --langs en
+
+.PHONY: data train-ner eval-ner eval-llm hybrid all mlflow-ui
+
+data:
+	$(PYTHON_INTERPRETER) -m semantics.dataset $(LANGS_ARGS)
+
+train-ner:
+	$(PYTHON_INTERPRETER) -m semantics.modeling.train_ner
+
+eval-ner:
+	$(PYTHON_INTERPRETER) -m semantics.modeling.predict_ner
+
+eval-llm:
+	$(PYTHON_INTERPRETER) -m semantics.modeling.predict_llm --mode fewshot
+
+hybrid:
+	$(PYTHON_INTERPRETER) -m semantics.modeling.hybrid
+
+## "Play button": scarica i dati, addestra, valuta i 3 approcci
+all: data train-ner eval-ner eval-llm hybrid
+
+mlflow-ui:
+	mlflow ui --backend-store-uri sqlite:///mlflow.db
